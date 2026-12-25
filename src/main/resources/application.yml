@@ -1,29 +1,29 @@
+
 spring:
   application:
     name: producthub
 
   datasource:
-    url: jdbc:mysql://localhost:3306/product_hub
-    username: root
-    password: root
+    url: ${DB_URL:jdbc:mysql://localhost:3306/product_hub}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
     hibernate:
       ddl-auto: update
-
     show-sql: true
-
     properties:
       hibernate:
         format_sql: true
+
 jwt:
- secret: 4f8b3f9a6d7c5b2e1a9f4d8c7b6a5e3f4b8d9c2a7e6f5d1b3c9a8e7d6f5a4b2
- expiration: 86400000
- refresh-expiration: 604800000
- 
+  secret: ${JWT_SECRET}
+  expiration: 86400000
+  refresh-expiration: 604800000
+
 file:
-   upload-dir: uploads
-   
+  upload-dir: uploads
+
 app:
- base-url: http://localhost:8080  
+  base-url: ${APP_BASE_URL:http://localhost:8080}
